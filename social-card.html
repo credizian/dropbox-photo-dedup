@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Social card</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1200px; height: 627px; overflow: hidden; }
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  background: radial-gradient(ellipse at top left, #1a1d29 0%, #0b0c10 100%);
+  color: #e8ecf1;
+  padding: 56px 64px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+}
+.glow {
+  position: absolute; top: -100px; right: -100px;
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(125,211,252,0.15) 0%, transparent 70%);
+  pointer-events: none;
+}
+.top {
+  display: flex; justify-content: space-between; align-items: flex-start;
+}
+.tagline {
+  font-size: 14px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.15em;
+  color: #7dd3fc;
+}
+.time {
+  background: rgba(125,211,252,0.1);
+  border: 1px solid rgba(125,211,252,0.3);
+  border-radius: 100px;
+  padding: 8px 16px;
+  font-size: 13px; font-weight: 600;
+  color: #7dd3fc;
+}
+h1 {
+  font-size: 76px; font-weight: 800; line-height: 1.05;
+  letter-spacing: -0.035em;
+  margin: 24px 0 16px;
+  background: linear-gradient(135deg, #e8ecf1 0%, #a78bfa 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.subtitle {
+  font-size: 22px; font-weight: 500;
+  color: #9aa3b2; line-height: 1.4;
+  max-width: 800px;
+}
+.stats {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;
+  margin-top: 40px;
+}
+.stat {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 16px;
+  padding: 20px 22px;
+  backdrop-filter: blur(20px);
+}
+.stat .num {
+  font-size: 36px; font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1;
+}
+.stat .num.green { color: #34d399; }
+.stat .num.blue { color: #7dd3fc; }
+.stat .num.purple { color: #a78bfa; }
+.stat .num.amber { color: #fbbf24; }
+.stat .lbl {
+  font-size: 11px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.1em;
+  color: #9aa3b2; margin-top: 8px;
+}
+.bottom {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-top: 32px;
+}
+.author {
+  font-size: 14px; color: #9aa3b2;
+}
+.author strong { color: #e8ecf1; font-weight: 600; }
+.tag {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 12px; color: #7dd3fc;
+  background: rgba(125,211,252,0.08);
+  border-radius: 6px;
+  padding: 6px 10px;
+}
+</style></head>
+<body>
+<div class="glow"></div>
+
+<div class="top">
+  <div class="tagline">macOS · dropbox · python</div>
+  <div class="time">⚡ 30 minutes</div>
+</div>
+
+<div>
+  <h1>12.6 GB of duplicate<br>photos. Gone.</h1>
+  <p class="subtitle">5,051 files across 4,386 groups removed from Dropbox — without downloading a single one. Built with Claude in one sitting.</p>
+
+  <div class="stats">
+    <div class="stat">
+      <div class="num blue">30,275</div>
+      <div class="lbl">Images scanned</div>
+    </div>
+    <div class="stat">
+      <div class="num amber">4,386</div>
+      <div class="lbl">Duplicate groups</div>
+    </div>
+    <div class="stat">
+      <div class="num purple">5,051</div>
+      <div class="lbl">Files deleted</div>
+    </div>
+    <div class="stat">
+      <div class="num green">12.6 GB</div>
+      <div class="lbl">Storage recovered</div>
+    </div>
+  </div>
+</div>
+
+<div class="bottom">
+  <div class="author"><strong>Keshav Malani</strong> · github.com/[handle]/dropbox-photo-dedup</div>
+  <div class="tag">no downloads · no Trash · just metadata + API</div>
+</div>
+
+</body></html>
